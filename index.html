@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geography of Ethiopia and the Horn – Quiz</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--text:#1f2420;--muted:#667067;--line:#ddd8cc;--accent:#2f6b3f;--good:#2f6b3f;--goodbg:#e4f2e7;--bad:#a3341f;--badbg:#f9e5e0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a17;--card:#1f251f;--text:#ecefe9;--muted:#a3ab9f;--line:#33403a;--accent:#7fc58f;--good:#8fd39e;--goodbg:#1f3a27;--bad:#f0907c;--badbg:#42221b;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px}
+main{max-width:680px;margin:0 auto}
+h1{font-size:1.3rem;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+select,button{font:inherit}
+select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);margin:8px 0 14px}
+.btn{background:var(--accent);color:var(--bg);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;font-weight:600}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{background:var(--goodbg);border-color:var(--good)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.why{margin-top:12px;padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.score{font-size:2rem;font-weight:700;margin:6px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Geography of Ethiopia and the Horn</h1>
+<p class="sub">GeES 101 · multiple-choice practice</p>
+
+<div id="start" class="card">
+  <label for="ch">Choose a chapter</label>
+  <select id="ch"></select>
+  <button class="btn" id="go">Start quiz</button>
+</div>
+
+<div id="quiz" class="card hide">
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <h2 id="q" style="font-size:1.1rem;margin:0 0 8px"></h2>
+  <div id="opts"></div>
+  <div id="why" class="why hide"></div>
+  <p><button class="btn hide" id="next">Next</button></p>
+</div>
+
+<div id="end" class="card hide">
+  <div>Your score</div>
+  <div class="score" id="final"></div>
+  <p id="msg"></p>
+  <button class="btn" id="again">Back to chapters</button>
+</div>
+</main>
+
+<script>
+// Add new chapters here: { title, qs: [{q, a:[options], c:index of correct option, why}] }
+var CHAPTERS = [
+{ title: "Chapter 1: Introduction", qs: [
+ { q: "Which statement best matches the module’s working definition of Geography?",
+   a: ["The study of maps and place names only", "The scientific study of the Earth describing spatial and temporal variations of physical, biological and human phenomena and their interrelationships", "The study of past human events in chronological order", "The study of rocks and minerals beneath the Earth’s surface"],
+   c: 1, why: "The module defines Geography as the scientific study of the Earth’s spatial and temporal variations and the interrelationships among physical, biological and human phenomena." },
+ { q: "Which of these is NOT one of the five basic themes of Geography?",
+   a: ["Location", "Movement", "Climate", "Region"],
+   c: 2, why: "The five themes are location, place, human-environment interaction, movement and region." },
+ { q: "Absolute (astronomical) location of a place is defined by its:",
+   a: ["Neighbouring countries", "Latitude and longitude", "Altitude above sea level", "Distance from the sea"],
+   c: 1, why: "Absolute location uses latitude and longitude (or an exact address). Relative location uses other countries, landmasses or water bodies." },
+ { q: "Which set lists the three aspects of human-environment interaction?",
+   a: ["Dependency, adaptation, modification", "Location, site, situation", "Formal, functional, nodal", "Migration, trade, communication"],
+   c: 0, why: "Dependency (reliance on nature), adaptation (changing ourselves to fit) and modification (changing the environment)." },
+ { q: "Which country is NOT listed in the module as part of the Horn of Africa?",
+   a: ["Djibouti", "Eritrea", "Somalia", "Kenya"],
+   c: 3, why: "The Horn consists of Djibouti, Eritrea, Ethiopia and Somalia. Kenya is Ethiopia’s neighbour to the south." },
+ { q: "Ethiopia’s astronomical location extends roughly between:",
+   a: ["3°N and 15°N latitude", "0° and 10°N latitude", "10°N and 25°N latitude", "3°S and 12°N latitude"],
+   c: 0, why: "Ethiopia lies between 3°N (Moyale) and 15°N (Bademe) and between 33°E (Akobo) and 48°E. This latitude explains its tropical climate." },
+ { q: "According to the module, Ethiopia’s area and rank in Africa are about:",
+   a: ["1,106,000 km², 8th largest", "637,657 km², 5th largest", "1,639,000 km², 3rd largest", "582,644 km², 10th largest"],
+   c: 0, why: "Ethiopia covers approximately 1,106,000 km², making it the 8th largest country in Africa and 25th in the world." },
+ { q: "Which of the following is an advantage of Ethiopia’s large size?",
+   a: ["Easy administration", "Low cost of building infrastructure", "Diverse agro-ecological zones and natural resources", "Easy socio-economic integration"],
+   c: 2, why: "Diverse agro-ecological zones, varied resources, extensive arable land and greater depth in defence are advantages. The other options are disadvantages of a large country." },
+ { q: "Which country is given as an example of a perforated shape?",
+   a: ["Chile", "South Africa", "Myanmar", "Eritrea"],
+   c: 1, why: "A perforated country completely surrounds another; South Africa (around Lesotho) is the module’s example. Chile is elongated; Myanmar and Eritrea are protruded." },
+ { q: "Which shape is the most compact, against which countries’ compactness is measured?",
+   a: ["A square", "A circle", "An ellipse", "A triangle"],
+   c: 1, why: "Compactness indices measure deviation from a circular shape, the most compact shape. Countries closer to a circle are more compact." },
+ { q: "On a map, the scale is:",
+   a: ["The list of symbols used on the map", "The frame showing where the map ends", "The ratio between distance on the map and the actual ground distance", "The arrow showing north"],
+   c: 2, why: "Scale can be shown as a representative fraction, a verbal statement or a linear (graphic) scale. The list of symbols is the key (legend)." },
+ { q: "Which element of marginal information tells users whether a map is up to date?",
+   a: ["Title", "Key (legend)", "Margin", "Date of compilation"],
+   c: 3, why: "The date of compilation (publication) shows whether a map is updated or outdated." }
+]}
+];
+
+var $ = function(id){ return document.getElementById(id); };
+var qs, i, score, answered;
+
+CHAPTERS.forEach(function(ch, k){
+  var o = document.createElement("option"); o.value = k; o.textContent = ch.title + " (" + ch.qs.length + " questions)";
+  $("ch").appendChild(o);
+});
+
+function shuffle(a){ for (var n=a.length-1;n>0;n--){ var j=Math.floor(Math.random()*(n+1)); var t=a[n]; a[n]=a[j]; a[j]=t; } return a; }
+function show(id){ ["start","quiz","end"].forEach(function(x){ $(x).classList.toggle("hide", x!==id); }); }
+
+$("go").onclick = function(){
+  qs = shuffle(CHAPTERS[$("ch").value].qs.slice());
+  i = 0; score = 0; show("quiz"); render();
+};
+$("again").onclick = function(){ show("start"); };
+$("next").onclick = function(){ i++; if (i < qs.length) render(); else finish(); };
+
+function render(){
+  var item = qs[i]; answered = false;
+  $("num").textContent = "Question " + (i+1) + " of " + qs.length;
+  $("sc").textContent = "Score: " + score;
+  $("prog").style.width = (i / qs.length * 100) + "%";
+  $("q").textContent = item.q;
+  $("why").classList.add("hide"); $("next").classList.add("hide");
+  $("opts").innerHTML = "";
+  var order = shuffle(item.a.map(function(t, idx){ return { t: t, ok: idx === item.c }; }));
+  order.forEach(function(o){
+    var b = document.createElement("button"); b.className = "opt"; b.textContent = o.t;
+    b.onclick = function(){ pick(b, o.ok, order); };
+    b.dataset.ok = o.ok ? "1" : "";
+    $("opts").appendChild(b);
+  });
+}
+
+function pick(btn, ok){
+  if (answered) return; answered = true;
+  if (ok) score++;
+  Array.prototype.forEach.call($("opts").children, function(b){
+    b.disabled = true;
+    if (b.dataset.ok) b.classList.add("good");
+  });
+  if (!ok) btn.classList.add("bad");
+  $("sc").textContent = "Score: " + score;
+  $("why").textContent = (ok ? "Correct. " : "Not quite. ") + qs[i].why;
+  $("why").classList.remove("hide");
+  $("next").textContent = (i === qs.length - 1) ? "See results" : "Next";
+  $("next").classList.remove("hide");
+}
+
+function finish(){
+  show("end");
+  $("final").textContent = score + " / " + qs.length;
+  var p = score / qs.length;
+  $("msg").textContent = p >= 0.8 ? "Excellent work." : p >= 0.5 ? "Good effort. Review the chapter and try again." : "Keep going. Re-read the chapter and try again.";
+}
+</script>
+</body>
+</html>
